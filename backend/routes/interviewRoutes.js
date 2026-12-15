@@ -3,7 +3,7 @@ import {
   getInterviewById,
   generateInterviewQuestions,
   evaluateInterviewAnswers,
-} from '../controllers/interviewController.js';
+} from '../controller/interviewController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 

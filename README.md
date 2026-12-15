@@ -35,20 +35,15 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 ## Project Structure
 
 ```text
-├── client/                 # React frontend application
-│   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   ├── pages/          # Views (Jobs, ResumeBuilder, AIInterview, Dashboard)
-│   │   ├── hooks/          # Custom React hooks
-│   │   ├── store/          # State management
-│   │   └── services/       # API service modules
-├── server/                 # Express backend API
-│   ├── config/             # Database, AI client, and storage configurations
-│   ├── controllers/        # Request handlers
-│   ├── middleware/         # JWT auth, role guards, error handling
-│   ├── models/             # Mongoose schemas (User, Job, Application, Interview)
+├── frontend/               # Vite + React application
+│   └── src/                # Context, components, pages, and API services
+├── backend/                # Express API
+│   ├── config/             # Database configuration
+│   ├── controller/         # Request handlers
+│   ├── middleware/         # JWT auth and role guards
+│   ├── models/             # Mongoose schemas
 │   ├── routes/             # REST API endpoints
-│   └── services/           # AI pipelines (ATS screener, resume builder, interviewer)
+│   └── utils/              # Token utilities
 ├── AGENTS.md               # Context and conventions for AI coding agents
 └── README.md
 
@@ -60,9 +55,9 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 
 ### Prerequisites
 
-* **Node.js** (v18 or higher)
+* **Node.js** (v20.19.0 or higher)
 * **MongoDB** (Local instance or MongoDB Atlas URI)
-* **AI API Key** (OpenAI or Google Gemini API key)
+* **Groq API key** for AI interviews (OpenAI is optional for resume analysis)
 
 ### Installation
 
@@ -75,26 +70,21 @@ cd Mini-project
 
 
 2. **Configure Environment Variables**
-Create a `.env` file inside the `server/` directory:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-AI_API_KEY=your_llm_api_key
-CLIENT_URL=http://localhost:5173
-
-```
+Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI`,
+`JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET`. Add `GROQ_API_KEY` to enable
+AI interviews; `OPENAI_API_KEY` enables model-backed resume analysis. Copy
+`frontend/.env.example` to `frontend/.env` if you need to change the API URL.
 
 
 3. **Install Dependencies & Run**
 ```bash
-# Start the backend server
-cd server
+# Start the backend API
+cd backend
 npm install
 npm run dev
 
-# In a new terminal, start the frontend client
-cd client
+# In a new terminal, start the frontend
+cd frontend
 npm install
 npm run dev
 

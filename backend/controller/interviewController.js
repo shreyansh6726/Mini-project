@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import Interview from '../models/Interview.js';
-import Application from '../models/Application.js';
-import Job from '../models/Job.js';
+import Interview from '../models/interview.js';
+import Application from '../models/applications.js';
+import Job from '../models/job.js';
 
 const GROQ_CHAT_COMPLETIONS_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';

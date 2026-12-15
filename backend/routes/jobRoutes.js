@@ -6,7 +6,7 @@ import {
   getJobById,
   updateJob,
   closeJob,
-} from '../controllers/jobController.js';
+} from '../controller/jobController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 

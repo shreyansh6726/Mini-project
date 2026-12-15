@@ -5,7 +5,7 @@ import {
   getMyApplicationById,
   listJobApplicants,
   updateApplicationStatus,
-} from '../controllers/applicationController.js';
+} from '../controller/applicationController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 

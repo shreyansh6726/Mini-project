@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import Job from '../models/Job.js';
-import Recruiter from '../models/Recruiter.js';
-import Application from '../models/Application.js';
+import Job from '../models/job.js';
+import Recruiter from '../models/recruiter.js';
+import Application from '../models/applications.js';
 
 const normalizeStringArray = (value) => {
   if (!Array.isArray(value)) return [];
@@ -434,7 +434,7 @@ export const getMyJobs = async (req, res) => {
     ]);
 
     // Import Application dynamically or at top of file:
-    // import Application from '../models/Application.js';
+    // import Application from '../models/applications.js';
     const jobIds = jobs.map((job) => job._id);
     const applicantCountsAgg =
       jobIds.length > 0

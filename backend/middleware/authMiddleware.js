@@ -1,5 +1,5 @@
-import Candidate from '../models/Candidate.js';
-import Recruiter from '../models/Recruiter.js';
+import Candidate from '../models/candidate.js';
+import Recruiter from '../models/recruiter.js';
 import { verifyAccessToken } from '../utils/tokenUtils.js';
 
 export const protect = async (req, res, next) => {

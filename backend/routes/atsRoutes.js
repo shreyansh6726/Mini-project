@@ -2,7 +2,7 @@ import express from 'express';
 import {
   screenApplication,
   screenJobApplications,
-} from '../controllers/atsController.js';
+} from '../controller/atsController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/roleMiddleware.js';
 

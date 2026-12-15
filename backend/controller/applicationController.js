@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import Application from '../models/Application.js';
-import Job from '../models/Job.js';
-import Resume from '../models/Resume.js';
-import Interview from '../models/Interview.js';
+import Application from '../models/applications.js';
+import Job from '../models/job.js';
+import Resume from '../models/resume.js';
+import Interview from '../models/interview.js';
 
 const VALID_APPLICATION_STATUSES = [
   'Applied',

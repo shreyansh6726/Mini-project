@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import Resume from '../models/Resume.js';
-import Candidate from '../models/Candidate.js';
-import Job from '../models/Job.js';
+import Resume from '../models/resume.js';
+import Candidate from '../models/candidate.js';
+import Job from '../models/job.js';
 
 const VALID_TEMPLATES = [
   'Classic ATS Single-Column',
