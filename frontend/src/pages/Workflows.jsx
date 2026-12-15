@@ -72,7 +72,7 @@ export function InterviewPage() {
   const evaluation = interview?.evaluation
   return <div className="container interview-container">
     <Link className="back-link" to="/my-applications">← Back to applications</Link>
-    <PageHeading eyebrow="NORTHSTAR INTERVIEW STUDIO" title={interview.jobId?.title || 'AI interview'} description={`${interview.candidateId?.fullName || 'Your interview'} · ${interview.jobId?.workMode || 'Interview workspace'}`} action={<StatusPill>{interview.status}</StatusPill>} />
+    <PageHeading eyebrow="Connexa INTERVIEW STUDIO" title={interview.jobId?.title || 'AI interview'} description={`${interview.candidateId?.fullName || 'Your interview'} · ${interview.jobId?.workMode || 'Interview workspace'}`} action={<StatusPill>{interview.status}</StatusPill>} />
     {notice && <Notice type="success" onClose={() => setNotice('')}>{notice}</Notice>}{error && <Notice>{error}</Notice>}
     {!questions.length ? <section className="content-card generate-card"><div className="ai-icon">✳</div><div><h2>Get interview-ready</h2><p>Generate a set of role-specific questions to help you show your strengths. Your answers are evaluated against clear, consistent criteria.</p></div><div className="generate-controls"><label>Question count<select value={questionCount} onChange={(event) => setQuestionCount(Number(event.target.value))}>{[3, 4, 5, 6, 7, 8, 9, 10].map((number) => <option key={number}>{number}</option>)}</select></label><button className="button button-primary" disabled={busy} onClick={generate}>{busy ? 'Preparing questions…' : 'Generate questions →'}</button></div></section> : <>
       {evaluation && <EvaluationSummary evaluation={evaluation} />}

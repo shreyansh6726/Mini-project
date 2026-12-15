@@ -243,7 +243,7 @@ omitted.
 - **`frontend/src/utils/format.js`** — display formatting for dates and
   compensation ranges.
 - **`frontend/src/App.css`** — component and page styling, responsive layout,
-  interaction states, and the Northstar visual system.
+  interaction states, and the Connexa visual system.
 - **`frontend/src/index.css`** — global resets, typography, palette variables,
   and base accessibility/focus styles.
 - **`frontend/index.html`** — document metadata, app title, and Vite entry.

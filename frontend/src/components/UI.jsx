@@ -30,7 +30,7 @@ export function AppLayout() {
     <div className="app-shell">
       <header className="topbar">
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">N</span><span>northstar<span className="brand-dot">.</span></span>
+          <span className="brand-mark">N</span><span>Connexa<span className="brand-dot">.</span></span>
         </Link>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button>
         <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
@@ -54,7 +54,7 @@ export function AppLayout() {
         </div>
       </header>
       <main className="main-content"><Outlet /></main>
-      <footer className="site-footer"><span>© {new Date().getFullYear()} Northstar Talent</span><span>Thoughtful hiring, built around people.</span></footer>
+      <footer className="site-footer"><span>© {new Date().getFullYear()} Connexa</span><span>Thoughtful hiring, built around people.</span></footer>
     </div>
   )
 }
