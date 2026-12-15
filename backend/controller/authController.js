@@ -6,8 +6,20 @@ import {
   generateRefreshToken,
   verifyRefreshToken,
 } from '../utils/tokenUtils.js';
+import { getMissingJwtSecrets } from '../utils/authConfig.js';
 
 const VALID_ROLES = ['candidate', 'recruiter'];
+
+const sendAuthConfigurationError = (res) => {
+  const missing = getMissingJwtSecrets();
+  if (missing.length === 0) return false;
+
+  res.status(503).json({
+    success: false,
+    message: `Authentication is unavailable. Configure ${missing.join(' and ')} in backend/.env and restart the API.`,
+  });
+  return true;
+};
 
 const findAccountByEmail = async (email, role, includePassword = false) => {
   const normalizedEmail = email.toLowerCase().trim();
@@ -37,6 +49,8 @@ const emailExistsAnywhere = async (email) => {
 // POST /api/auth/register
 export const register = async (req, res) => {
   try {
+    if (sendAuthConfigurationError(res)) return;
+
     const { fullName, email, password, role, phoneNumber, designation, company } = req.body;
 
     if (!fullName || !email || !password || !role) {
@@ -71,7 +85,7 @@ export const register = async (req, res) => {
     if (alreadyExists) {
       return res.status(409).json({
         success: false,
-        message: 'An account with this email already exists.',
+        message: 'An account with this email already exists. Sign in instead.',
       });
     }
 
@@ -127,7 +141,7 @@ export const register = async (req, res) => {
     if (error.code === 11000) {
       return res.status(409).json({
         success: false,
-        message: 'An account with this email already exists.',
+        message: 'An account with this email already exists. Sign in instead.',
       });
     }
 
@@ -148,6 +162,8 @@ export const register = async (req, res) => {
 // POST /api/auth/login
 export const login = async (req, res) => {
   try {
+    if (sendAuthConfigurationError(res)) return;
+
     const { email, password, role } = req.body;
 
     if (!email || !password) {
@@ -226,6 +242,8 @@ export const login = async (req, res) => {
 // POST /api/auth/refresh
 export const refreshAccessToken = async (req, res) => {
   try {
+    if (sendAuthConfigurationError(res)) return;
+
     const { refreshToken } = req.body;
 
     if (!refreshToken) {
