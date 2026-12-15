@@ -5,6 +5,8 @@ import authRoutes from './routes/authRoutes.js';
 import connectDB from './config/db.js';
 import jobRoutes from './routes/jobRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
+import interviewRoutes from './routes/interviewRoutes.js';
+import atsRoutes from './routes/atsRoutes.js';
 
 dotenv.config();
 
@@ -25,6 +27,10 @@ app.get('/api/health', (req, res) => {
     message: 'API is running.',
   });
 });
+
+app.use('/api/ats', atsRoutes);
+
+app.use('/api/interviews', interviewRoutes);
 
 app.use('/api/auth', authRoutes);
 
