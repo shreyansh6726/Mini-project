@@ -8,6 +8,7 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 
 ### For Candidates
 - **Job Discovery & One-Click Apply:** Browse active job postings with filters for role, location, experience level, and tech stack.
+- **Candidate Profile Management:** Maintain contact details, skills, experience, education, projects, and social links from the Profile page.
 - **ATS-Friendly Resume Builder:** Generate clean, single-column, parser-friendly resumes tailored to industry standards and export them directly.
 - **AI Skill Gap Recommendations:** Compare your profile and resume against target job descriptions to identify missing skills and get actionable learning suggestions.
 - **AI-Conducted Mock & Screening Interviews:** Complete automated, role-specific technical and behavioral interviews with instant evaluation feedback.
@@ -17,6 +18,10 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 - **Recruiter Profile Management:** Update personal and company details from the profile page beside the recruiter dashboard, or remove optional profile information individually.
 - **AI ATS Resume Screener:** Automatically score and rank incoming resumes (`0–100`) against job requirements, highlighting matched skills, missing keywords, and candidate summaries.
 - **Automated AI Interviewer:** Conduct initial screening rounds automatically and review structured per-question scores and hiring recommendations before scheduling live rounds.
+
+Authenticated profile APIs are role-specific: recruiters use `/api/recruiters/profile`,
+and candidates use `/api/candidates/profile`. Both support `GET`, `PATCH`, and
+`DELETE` on an allowlisted optional profile field.
 
 ---
 

@@ -23,7 +23,7 @@ export function AppLayout() {
   const links = role === 'recruiter'
     ? [['Dashboard', '/recruiter/dashboard'], ['Profile', '/recruiter/profile']]
     : role === 'candidate'
-      ? [['Find jobs', '/jobs'], ['Applications', '/my-applications'], ['Resume builder', '/resume-builder']]
+      ? [['Find jobs', '/jobs'], ['Applications', '/my-applications'], ['Resume builder', '/resume-builder'], ['Profile', '/candidate/profile']]
       : [['Find jobs', '/jobs']]
 
   return (

@@ -9,6 +9,7 @@ import interviewRoutes from './routes/interviewRoutes.js';
 import atsRoutes from './routes/atsRoutes.js';
 import resumeRoutes from './routes/resumeRoutes.js';
 import recruiterRoutes from './routes/recruiterRoutes.js';
+import candidateRoutes from './routes/candidateRoutes.js';
 
 dotenv.config();
 
@@ -43,6 +44,8 @@ app.use('/api/applications', applicationRoutes);
 app.use('/api/resumes', resumeRoutes);
 
 app.use('/api/recruiters', recruiterRoutes);
+
+app.use('/api/candidates', candidateRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
