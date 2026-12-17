@@ -14,6 +14,7 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 
 ### For Recruiters
 - **Job Posting & Pipeline Management:** Create, edit, and manage job listings while tracking applicants across hiring stages (`Applied`, `Shortlisted`, `Interviewing`, `Hired`, `Rejected`).
+- **Recruiter Profile Management:** Update personal and company details from the profile page beside the recruiter dashboard, or remove optional profile information individually.
 - **AI ATS Resume Screener:** Automatically score and rank incoming resumes (`0–100`) against job requirements, highlighting matched skills, missing keywords, and candidate summaries.
 - **Automated AI Interviewer:** Conduct initial screening rounds automatically and review structured per-question scores and hiring recommendations before scheduling live rounds.
 
@@ -52,6 +53,11 @@ An end-to-end full-stack career and hiring platform built with the **MERN stack*
 ---
 
 ## Getting Started
+
+Recruiters can manage their personal and company profile from **Profile** in the
+navbar beside **Dashboard**. The protected API exposes `GET /api/recruiters/profile`,
+`PATCH /api/recruiters/profile`, and `DELETE /api/recruiters/profile/fields/:field`
+for removing optional profile information without deleting the account.
 
 ### Prerequisites
 

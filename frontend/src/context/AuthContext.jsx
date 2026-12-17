@@ -18,14 +18,18 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(Boolean(localStorage.getItem('accessToken') || localStorage.getItem('refreshToken')))
   const isAuthenticated = Boolean(user && localStorage.getItem('accessToken'))
 
+  const setProfileUser = useCallback((nextUser) => {
+    setUser(nextUser)
+    localStorage.setItem('user', JSON.stringify(nextUser))
+  }, [])
+
   const refreshProfile = useCallback(async () => {
     const result = await get('/auth/me')
-    setUser(result.data.user)
+    setProfileUser(result.data.user)
     setRole(result.data.role)
-    localStorage.setItem('user', JSON.stringify(result.data.user))
     localStorage.setItem('role', result.data.role)
     return result.data.user
-  }, [])
+  }, [setProfileUser])
 
   useEffect(() => {
     if (!loading) return
@@ -70,8 +74,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(() => ({
-    user, role, isAuthenticated, loading, login, register, logout, refreshProfile,
-  }), [user, role, isAuthenticated, loading, login, register, logout, refreshProfile])
+    user, role, isAuthenticated, loading, login, register, logout, refreshProfile, setProfileUser,
+  }), [user, role, isAuthenticated, loading, login, register, logout, refreshProfile, setProfileUser])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

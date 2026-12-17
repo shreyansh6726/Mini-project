@@ -220,6 +220,23 @@ input[type="checkbox"] { accent-color:var(--green); }
 .resume-editor { min-width:0; }
 .resume-select-row { display:flex;align-items:end;justify-content:space-between;padding:15px;background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:14px; }
 .resume-select-row label { flex:1;max-width:330px; }
+.profile-form { display:grid;gap:16px; }
+.profile-card { padding:23px; }
+.profile-card-heading { margin-bottom:18px; }
+.profile-card-heading h2 { margin:0 0 5px;font:700 18px var(--serif);color:var(--ink); }
+.profile-card-heading p,.profile-actions p { margin:0;color:var(--muted);font-size:12px;line-height:1.55; }
+.profile-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px; }
+.profile-field { min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px; }
+.profile-field label { min-width:0;display:grid;gap:7px;color:#56615b;font-size:11px;font-weight:600; }
+.profile-field input,.profile-field select,.profile-field textarea { width:100%;border:1px solid #e2e7e2;border-radius:5px;background:white;padding:11px 12px;color:#3e4943;font-family:inherit;font-size:12px;font-weight:400;outline:none;transition:border .15s,box-shadow .15s; }
+.profile-field input:focus,.profile-field select:focus,.profile-field textarea:focus { border-color:#8eae9d;box-shadow:0 0 0 3px rgba(74,128,100,.08); }
+.profile-field textarea { resize:vertical; }
+.profile-field .text-button { padding:11px 0;white-space:nowrap; }
+.profile-field-wide { grid-column:1/-1; }
+.profile-field-wide>.profile-field { align-items:end; }
+.profile-actions { display:flex;justify-content:space-between;align-items:center;gap:20px; }
+.profile-actions p { max-width:620px; }
+.profile-field .text-button:disabled { opacity:.5; }
 .editor-section { background:white;border:1px solid var(--line);border-radius:8px;padding:17px;margin-bottom:11px; }
 .editor-section h3 { font:700 13px var(--serif);margin:0 0 13px;color:#39443e; }
 .form-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
@@ -448,6 +465,9 @@ input[type="checkbox"] { accent-color:var(--green); }
   .resume-preview-wrap { position:static;grid-row:1; }
   .resume-paper { min-height:360px;padding:25px; }
   .form-grid { grid-template-columns:1fr; }
+  .profile-grid { grid-template-columns:1fr; }
+  .profile-field-wide { grid-column:auto; }
+  .profile-actions { align-items:flex-start;flex-direction:column; }
   .evaluation-summary { grid-template-columns:1fr;gap:12px; }
   .evaluation-score { min-height:80px;border-right:0;border-bottom:1px solid #dce7dd;padding-bottom:12px; }
   .evaluation-title { flex-direction:column;gap:5px; }

@@ -5,6 +5,7 @@ import { LoginPage, RegisterPage } from './pages/AuthPages'
 import { JobBoardPage, JobDetailPage } from './pages/JobPages'
 import { ApplicationsPage, ResumeBuilderPage } from './pages/CandidatePages'
 import { InterviewPage, InterviewRedirectPage, RecruiterDashboardPage } from './pages/Workflows'
+import { RecruiterProfilePage } from './pages/RecruiterProfilePage'
 import './App.css'
 
 function NotFound() {
@@ -29,6 +30,7 @@ export default function App() {
       </Route>
       <Route element={<ProtectedRoute roles={['recruiter']} />}>
         <Route path="recruiter/dashboard" element={<RecruiterDashboardPage />} />
+        <Route path="recruiter/profile" element={<RecruiterProfilePage />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Route>
