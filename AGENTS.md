@@ -171,7 +171,7 @@ The listing below describes source and configuration files. Generated directorie
 * **`frontend/index.html`** — document metadata, app title, and Vite entry.
 * **`frontend/vite.config.js`** — Vite React and React Compiler plugins.
 * **`frontend/eslint.config.js`** — ESLint configuration for frontend source.
-* **`frontend/.env.example`** — `BACKEND_URL` default.
+* **`frontend/.env.example`** — `VITE_API_BASE_URL` default.
 * **`frontend/public/*` and `frontend/src/assets/*`** — static and starter assets; do not assume every inherited Vite asset is currently used.
 
 ## 4. Architecture and Main Code Flows
