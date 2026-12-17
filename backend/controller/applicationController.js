@@ -538,7 +538,7 @@ export const updateApplicationStatus = async (req, res) => {
     await application.save();
 
     const updatedApplication = await Application.findById(application._id)
-      .populate('candidateId', 'fullName email headline skills totalExperienceYears')
+      .populate('candidateId', 'fullName email headline skills totalExperienceYears profilePictureUrl')
       .populate('interviewId', 'status evaluation.overallScore evaluation.recommendation')
       .lean();
 

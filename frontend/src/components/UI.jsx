@@ -41,7 +41,7 @@ export function AppLayout() {
         <div className="topbar-actions">
           {isAuthenticated ? (
             <>
-              <span className="avatar">{(user?.fullName || 'U').slice(0, 1).toUpperCase()}</span>
+              <UserAvatar user={user} />
               <span className="user-name">{user?.fullName || 'Your account'}</span>
               <button className="button button-quiet button-small" onClick={signOut}>Sign out</button>
             </>
@@ -57,6 +57,26 @@ export function AppLayout() {
       <footer className="site-footer"><span>© {new Date().getFullYear()} Connexa</span><span>Thoughtful hiring, built around people.</span></footer>
     </div>
   )
+}
+
+export function UserAvatar({ user, className = '' }) {
+  const [failedUrl, setFailedUrl] = useState('')
+  const imageUrl = typeof user?.profilePictureUrl === 'string' ? user.profilePictureUrl.trim() : ''
+  const name = user?.fullName?.trim() || 'User'
+  const classes = `avatar ${className}`.trim()
+
+  if (imageUrl && failedUrl !== imageUrl) {
+    return <img
+      className={classes}
+      src={imageUrl}
+      alt=""
+      aria-hidden="true"
+      referrerPolicy="no-referrer"
+      onError={() => setFailedUrl(imageUrl)}
+    />
+  }
+
+  return <span className={classes} aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span>
 }
 
 export function Loading({ label = 'Loading' }) {

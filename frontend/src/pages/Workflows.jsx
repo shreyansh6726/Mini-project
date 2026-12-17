@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { EmptyState, Loading, Modal, Notice, PageError, PageHeading, Score, StatusPill } from '../components/UI'
+import { EmptyState, Loading, Modal, Notice, PageError, PageHeading, Score, StatusPill, UserAvatar } from '../components/UI'
 import { get, patch, post } from '../services/api'
 import { formatDate } from '../utils/format'
 import { Pagination } from './CandidatePages'
@@ -233,7 +233,7 @@ function ApplicantCard({ application, busy, onStatus }) {
   const interview = application.interviewId
   const interviewId = interview?._id || (typeof interview === 'string' ? interview : '')
   return <article className="applicant-card">
-    <div className="applicant-heading"><div className="avatar applicant-avatar">{(candidate.fullName || 'C').slice(0, 1)}</div><div className="applicant-name"><h3>{candidate.fullName || 'Candidate'}</h3><p>{candidate.headline || candidate.email || 'Candidate profile'}</p><small>{candidate.totalExperienceYears ? `${candidate.totalExperienceYears} years’ experience` : 'Experience not specified'}</small></div><Score score={ats.isScreened ? ats.matchScore : null} /></div>
+    <div className="applicant-heading"><UserAvatar user={candidate} className="applicant-avatar" /><div className="applicant-name"><h3>{candidate.fullName || 'Candidate'}</h3><p>{candidate.headline || candidate.email || 'Candidate profile'}</p><small>{candidate.totalExperienceYears ? `${candidate.totalExperienceYears} years’ experience` : 'Experience not specified'}</small></div><Score score={ats.isScreened ? ats.matchScore : null} /></div>
     {ats.isScreened && <><p className="applicant-summary">{ats.summary}</p><div className="skill-list">{(ats.matchedSkills || []).slice(0, 5).map((skill) => <span className="skill-chip skill-chip-positive" key={skill}>{skill}</span>)}{(ats.missingSkills || []).slice(0, 3).map((skill) => <span className="skill-chip skill-chip-light" key={skill}>{skill}</span>)}</div></>}
     <div className="applicant-footer"><span>Applied {formatDate(application.createdAt)}</span><select aria-label={`Pipeline status for ${candidate.fullName || 'candidate'}`} value={application.status} disabled={busy} onChange={(event) => onStatus(application, event.target.value)}>{PIPELINE_STATUSES.map((status) => <option key={status}>{status}</option>)}</select></div>
     {interviewId && <div className="interview-result-link"><StatusPill>{interview?.status}</StatusPill>{interview?.evaluation?.recommendation && <span>{interview.evaluation.recommendation} · {interview.evaluation.overallScore}/100</span>}<Link className="quiet-link" to={`/interviews/${interviewId}`}>Inspect interview →</Link></div>}

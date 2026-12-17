@@ -11,7 +11,7 @@
 .nav-link.active:after { content:""; position:absolute; bottom:-29px; left:0; right:0; height:2px; background:var(--green); }
 .topbar-actions { display:flex; align-items:center; gap:12px; }
 .user-name { font-size:13px; font-weight:600; color:#48524e; }
-.avatar { width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e8f0ea;color:#376452;font-weight:700;font-size:13px; }
+.avatar { width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e8f0ea;color:#376452;font-weight:700;font-size:13px;object-fit:cover;overflow:hidden;flex-shrink:0; }
 .menu-toggle { display:none; border:0;background:transparent;color:var(--ink);font-size:20px; }
 .main-content { width:100%; flex:1; }
 .container { width:min(1136px, calc(100% - 48px)); margin:0 auto; padding:43px 0 76px; }
