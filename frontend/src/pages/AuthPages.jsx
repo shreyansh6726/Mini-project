@@ -87,6 +87,6 @@ export function RegisterPage() {
 
 function AuthFrame({ title, description, children }) {
   return <div className="auth-page"><div className="auth-aside"><div className="auth-aside-content"><div className="eyebrow eyebrow-light">A better kind of career platform</div><h2>Find work that<br /><em>moves you forward.</em></h2><p>Thoughtful opportunities. Fair, skills-first hiring. A little more human, by design.</p><div className="auth-aside-note"><span className="sparkle">✳</span> Built for the next chapter.</div></div><div className="aside-orb orb-one" /><div className="aside-orb orb-two" /></div>
-    <div className="auth-form-wrap"><div className="auth-form"><div className="auth-mobile-brand"><span className="brand-mark">N</span> Connexa</div><span className="eyebrow">YOUR CAREER, IN FOCUS</span><h1>{title}</h1><p className="auth-description">{description}</p>{children}<p className="auth-legal">By continuing, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p></div></div>
+    <div className="auth-form-wrap"><div className="auth-form"><div className="auth-mobile-brand"><span className="brand-mark">C</span> Connexa</div><span className="eyebrow">YOUR CAREER, IN FOCUS</span><h1>{title}</h1><p className="auth-description">{description}</p>{children}<p className="auth-legal">By continuing, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p></div></div>
   </div>
 }

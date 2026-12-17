@@ -30,7 +30,7 @@ export function AppLayout() {
     <div className="app-shell">
       <header className="topbar">
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">N</span><span>Connexa<span className="brand-dot">.</span></span>
+          <span className="brand-mark">C</span><span>Connexa<span className="brand-dot">.</span></span>
         </Link>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button>
         <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'}>
