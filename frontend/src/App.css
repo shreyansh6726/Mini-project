@@ -166,8 +166,10 @@
 .form-stack input::placeholder,.form-stack textarea::placeholder,.form-grid input::placeholder { color:#a4aaa6; }
 .optional { float:right;color:#9da49f;font-size:10px;font-weight:400; }
 .auth-switch { text-align:center;margin:20px 0 0;color:#838c86;font-size:11px; }
-.auth-switch a,.auth-legal a { color:var(--green);font-weight:600;text-decoration:none; }
-.auth-legal { text-align:center;color:#a2a9a4;font-size:9px;margin:24px 0 0; }
+.auth-switch a,.auth-legal a,.auth-policy-link { color:var(--green);font-weight:600;text-decoration:none; }
+.auth-policy-link { border:0;padding:0;background:transparent;font:inherit;cursor:pointer; }
+.auth-policy-link:hover { text-decoration:underline; }
+.auth-legal { text-align:center;color:#a2a9a4;font-size:11px;margin:20px 0 0; }
 .recruiter-fields { display:grid;gap:14px;padding-top:5px; }
 .form-section-label { padding-top:11px;border-top:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.8px;color:#59675f;text-transform:uppercase; }
 
@@ -381,6 +383,13 @@ input[type="checkbox"] { accent-color:var(--green); }
 .modal-large { width:min(100%,740px); }
 .modal-heading { display:flex;align-items:center;justify-content:space-between;margin-bottom:16px; }
 .modal-heading h2 { margin:0;color:#2d3831;font:700 19px var(--serif);letter-spacing:-.4px; }
+.policy-content { color:#657169; }
+.policy-content p { margin:0 0 15px;font-size:12px;line-height:1.75; }
+.policy-content .policy-draft-note { padding:10px 12px;border:1px solid #e6deca;border-radius:6px;background:#fbf8ef;color:#826c43;font-size:11px; }
+.policy-content .policy-intro { color:#59665e; }
+.policy-content section { margin-top:17px;padding-top:14px;border-top:1px solid #eef0ed; }
+.policy-content h3 { margin:0 0 6px;color:#35443a;font:700 14px var(--serif); }
+.policy-content section p { margin-bottom:0; }
 .modal-form { gap:13px; }
 .modal-intro { margin:-5px 0 2px;color:#7c8780;font-size:11px; }
 .source-options { display:grid;grid-template-columns:1fr 1fr;gap:9px; }

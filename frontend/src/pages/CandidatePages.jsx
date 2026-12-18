@@ -57,7 +57,7 @@ export function ApplicationsPage() {
       <label className="score-filter">Minimum score <input type="number" min="0" max="100" name="minScore" value={filters.minScore} onChange={updateFilter} placeholder="0" /></label>
       <label className="sort-filter">Sort by<select name="sortBy" value={filters.sortBy} onChange={updateFilter}><option value="recent">Most recent</option><option value="highestScore">Highest score</option><option value="lowestScore">Lowest score</option></select></label>
     </div>
-    {loading ? <Loading label="Loading your applications" /> : error ? <PageError error={error} retry={load} /> : !data.applications?.length ? <EmptyState title="Your next opportunity is waiting">When you apply for a role, you’ll find its progress and AI screening insights here.<Link className="button button-primary button-small" to="/jobs">Explore open roles</Link></EmptyState> : <>
+    {loading ? <Loading label="Loading your applications" /> : error ? <PageError error={error} retry={load} /> : !data.applications?.length ? <EmptyState title="Your next opportunity is waiting">When you apply for a role, you’ll find its progress and AI screening insights here.<br /><Link className="button button-primary button-small" to="/jobs">Explore open roles</Link></EmptyState> : <>
       <div className="application-list">{data.applications.map((application) => <ApplicationCard key={application._id} application={application} busy={busyId === application._id} onScreen={() => screen(application._id)} />)}</div>
       <Pagination page={page} pages={data.pagination?.totalPages || 1} setPage={setPage} />
     </>}
