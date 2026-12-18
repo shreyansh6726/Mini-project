@@ -9,6 +9,14 @@
 .nav-link:hover,.nav-link.active { color:var(--green); }
 .nav-link.active { position:relative; }
 .nav-link.active:after { content:""; position:absolute; bottom:-29px; left:0; right:0; height:2px; background:var(--green); }
+.nav-dropdown { position:relative;display:flex;align-items:center;height:100%; }
+.nav-dropdown-trigger { display:flex;align-items:center;gap:7px;border:0;padding:0;background:transparent;cursor:pointer;white-space:nowrap; }
+.dropdown-caret { width:7px;height:7px;flex:0 0 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s; }
+.nav-dropdown-menu { display:none;position:absolute;top:calc(100% - 1px);left:-10px;z-index:30;min-width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(26,44,33,.12); }
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu { display:grid; }
+.nav-dropdown:hover .dropdown-caret,.nav-dropdown:focus-within .dropdown-caret { transform:translateY(2px) rotate(225deg); }
+.nav-dropdown-menu a { padding:10px 11px;border-radius:5px;color:#6f7874;text-decoration:none;font-size:12px;white-space:nowrap; }
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible { background:#f3f7f3;color:var(--green);outline:none; }
 .topbar-actions { display:flex; align-items:center; gap:12px; }
 .user-name { font-size:13px; font-weight:600; color:#48524e; }
 .avatar { width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e8f0ea;color:#376452;font-weight:700;font-size:13px;object-fit:cover;overflow:hidden;flex-shrink:0; }
@@ -390,6 +398,15 @@ input[type="checkbox"] { accent-color:var(--green); }
 .policy-content section { margin-top:17px;padding-top:14px;border-top:1px solid #eef0ed; }
 .policy-content h3 { margin:0 0 6px;color:#35443a;font:700 14px var(--serif); }
 .policy-content section p { margin-bottom:0; }
+.policy-page-card { max-width:860px;margin:0 auto;padding:25px; }
+.about-placeholder-card { max-width:860px;min-height:170px;margin:0 auto;display:grid;place-items:center;text-align:center; }
+.about-placeholder-card p { margin:0;color:#7f8983;font-size:14px; }
+.about-options-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+.about-option-card { position:relative;min-height:190px;display:flex;flex-direction:column;padding:24px 24px 48px;background:#fff;border:1px solid var(--line);border-radius:9px;text-decoration:none;transition:transform .18s,border .18s,box-shadow .18s; }
+.about-option-card:hover { transform:translateY(-3px);border-color:#c9d8cf;box-shadow:0 9px 28px rgba(32,54,43,.07); }
+.about-option-title { color:var(--ink);font:700 20px var(--serif); }
+.about-option-card p { margin:12px 0 0;color:#7a857e;font-size:12px;line-height:1.75; }
+.about-option-arrow { position:absolute;right:22px;bottom:17px;color:var(--green);font-size:20px; }
 .modal-form { gap:13px; }
 .modal-intro { margin:-5px 0 2px;color:#7c8780;font-size:11px; }
 .source-options { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
@@ -416,6 +433,7 @@ input[type="checkbox"] { accent-color:var(--green); }
   .job-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .resume-workspace { grid-template-columns:1fr 0.9fr;gap:14px; }
   .recruiter-layout { grid-template-columns:1fr; }
+  .about-options-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .applicant-placeholder { min-height:210px; }
   .auth-page { grid-template-columns:.8fr 1.2fr; }
   .auth-aside { padding:40px 34px; }
@@ -427,6 +445,11 @@ input[type="checkbox"] { accent-color:var(--green); }
   .nav-links.nav-open { display:grid;gap:0; }
   .nav-link { padding:11px 3px; }
   .nav-link.active:after { display:none; }
+  .nav-dropdown { display:block;height:auto; }
+  .nav-dropdown-trigger { width:100%;justify-content:space-between;text-align:left; }
+  .nav-dropdown-menu { position:static;min-width:0;padding:0 0 6px 12px;border:0;border-radius:0;box-shadow:none;background:transparent; }
+  .nav-dropdown-menu a { padding:9px 3px; }
+  .about-options-grid { grid-template-columns:1fr; }
   .topbar-actions { order:3;gap:7px; }
   .user-name { display:none; }
   .brand { font-size:17px; }

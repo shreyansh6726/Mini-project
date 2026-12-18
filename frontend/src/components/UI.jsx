@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
+import ABOUT_OPTIONS from '../utils/aboutLinks'
 
 export function ProtectedRoute({ roles }) {
   const { isAuthenticated, loading, role } = useAuth()
@@ -37,6 +38,14 @@ export function AppLayout() {
           {links.map(([label, href]) => (
             <Link key={href} className={location.pathname === href ? 'nav-link active' : 'nav-link'} to={href} onClick={() => setMenuOpen(false)}>{label}</Link>
           ))}
+          <div className="nav-dropdown">
+            <Link to="/about" className={`nav-link nav-dropdown-trigger${location.pathname === '/about' ? ' active' : ''}`} aria-haspopup="true">
+              About Us <span className="dropdown-caret" aria-hidden="true" />
+            </Link>
+            <div className="nav-dropdown-menu" id="about-menu">
+              {ABOUT_OPTIONS.map(({ title, to }) => <Link key={to} to={to} onClick={() => setMenuOpen(false)}>{title}</Link>)}
+            </div>
+          </div>
         </nav>
         <div className="topbar-actions">
           {isAuthenticated ? (
