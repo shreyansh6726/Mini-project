@@ -51,7 +51,8 @@ export async function api(path, options = {}) {
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...requestOptions, headers })
-  if (response.status === 401 && retry && !path.endsWith('/auth/refresh')) {
+  const isPublicAuthRequest = ['/auth/login', '/auth/register', '/auth/refresh'].includes(path)
+  if (response.status === 401 && retry && accessToken && !isPublicAuthRequest) {
     const freshToken = await getAccessToken()
     headers.set('Authorization', `Bearer ${freshToken}`)
     return api(path, { ...requestOptions, headers, retry: false })
