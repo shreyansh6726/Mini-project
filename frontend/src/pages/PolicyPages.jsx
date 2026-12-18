@@ -76,7 +76,6 @@ export const POLICY_DETAILS = {
 function PolicyContent({ policy }) {
   const { intro, sections } = POLICY_DETAILS[policy]
   return <div className="policy-content">
-    <p className="policy-draft-note">Draft for review — have this policy checked and complete the contact details before publishing.</p>
     <p className="policy-intro">{intro}</p>
     {sections.map(({ heading, body }) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}
   </div>
